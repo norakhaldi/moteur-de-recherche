@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualisation de l'index</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        p {
+            text-align: center;
+            color: #555;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            font-size: 12px;
+        }
+        th, td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        td:first-child, th:first-child {
+            text-align: left;
+            min-width: 100px;
+        }
+        a {
+            display: block;
+            margin: 20px 0;
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .scrollable {
+            max-height: 500px;
+            overflow-y: auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Visualisation de l'index TF-IDF</h1>
+    {% if index_data %}
+        <p>Documents indexés : {{ index_data.documents|length }}</p>
+        <div class="scrollable">
+            <table>
+                <tr>
+                    <th>Document</th>
+                    {% for term in index_data.terms %}
+                        <th>{{ term|safe }}</th>
+                    {% endfor %}
+                </tr>
+                {% for doc in index_data.documents %}
+                    <tr>
+                        <td>{{ doc }}</td>
+                        {% for term in index_data.terms %}
+                            <td>{{ index_data.tfidf[doc].get(term, 0)|round(4) }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% else %}
+        <p>Aucun index disponible.</p>
+    {% endif %}
+    <a href="{{ url_for('recherche') }}">Aller à la recherche</a>
+</body>
+</html>

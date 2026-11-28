@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Recherche</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #2c3e50;
+    }
+    h1 {
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    form {
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="text"] {
+      flex-grow: 1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background-color: #f9f9f9;
+      margin-bottom: 10px;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+    }
+    .score {
+      font-weight: bold;
+      color: #3498db;
+    }
+    .no-results {
+      color: #e74c3c;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>Interface 3 - Recherche</h1>
+  
+  <form action="/resultats" method="post">
+    <input type="text" name="requete" placeholder="Saisir la requête" value="{{ requete|default('') }}" required>
+    <select name="mode">
+      <option value="cosinus" {% if mode == 'cosinus' %}selected{% endif %}>Similarité Cosinus</option>
+      <option value="euclidienne" {% if mode == 'euclidienne' %}selected{% endif %}>Distance Euclidienne</option>
+    </select>
+    <button type="submit">Rechercher</button>
+  </form>
+
+  {% if resultats is defined %}
+    <h2>Résultats pour : "{{ requete }}"</h2>
+    {% if resultats|length > 0 %}
+      <ul>
+        {% for doc, score in resultats %}
+          <li>
+            <span class="doc-name">{{ doc }}</span>
+            <span class="score">Score : {{ "%.4f"|format(score) }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="no-results">Aucun résultat trouvé pour cette requête.</p>
+    {% endif %}
+  {% endif %}
+  
+  <a href="/"><button>Retour à la sélection des documents</button></a>
+</body>
+</html>
